@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dành riêng cho Tiểu thư</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: restrained, formal, tender — a private invitation, never cute.
+   IDEA: a sealed envelope that opens into a one-copy restaurant guide.
+   PICTURE: envelope + wax seal with cherry monogram; self-drawing venue plates; candle-light ambience.
+   COLOUR: ivory paper, cherry-bordeaux accent, a breath of blush. Night: wine-black.
+   TYPE: Cormorant Garamond for voice, Be Vietnam Pro for small facts. LAYOUT: one moment per screen. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#140b0d);--paper:light-dark(#fffaf3,#211315);--ink:light-dark(#2b1719,#f3e8de);--soft:light-dark(#7c6563,#bba79f);--red:light-dark(#8e1428,#d24a5c);--blush:light-dark(#f1dcd7,#3a1f23);--line:light-dark(#e3d3c8,#3b2629);--env:light-dark(#efe3d3,#2b181b);--env2:light-dark(#e6d6c3,#241416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:300 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--red);outline-offset:4px}
+main{position:relative;z-index:1}
+.demo{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:var(--soft);z-index:50;pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.amb i:nth-child(1){width:42vmax;height:42vmax;left:-12vmax;top:-10vmax;background:var(--blush)}
+.amb i:nth-child(2){width:30vmax;height:30vmax;right:-10vmax;top:30vh;background:color-mix(in srgb,var(--red) 22%,transparent);animation-duration:28s}
+.amb i:nth-child(3){width:36vmax;height:36vmax;left:20vw;bottom:-18vmax;background:var(--blush);animation-duration:34s}
+@keyframes drift{to{transform:translate(6vw,-5vh) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg);transition:opacity 1.2s ease,visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+.iwrap{text-align:center;padding:20px;perspective:1200px}
+.iwrap .k{margin:0;font-size:13px;color:var(--soft);opacity:0;animation:up 1.2s .3s forwards}
+.iwrap h1{font:italic 400 clamp(28px,6vw,44px)/1.1 "Cormorant Garamond",serif;margin:12px 0 40px;opacity:0;animation:up 1.4s .7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.envelope{position:relative;width:min(340px,82vw);aspect-ratio:3/2;margin:0 auto;opacity:0;animation:up 1.4s 1.1s forwards;transform-style:preserve-3d}
+.envelope .back{position:absolute;inset:0;background:var(--env2);border-radius:3px;box-shadow:0 30px 60px -30px rgba(70,20,25,.45)}
+.envelope .back::after{content:"";position:absolute;inset:8px 8px 40%;background:repeating-linear-gradient(45deg,var(--blush) 0 6px,transparent 6px 12px);opacity:.7}
+.envelope .cardin{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font:italic 500 26px "Cormorant Garamond",serif;color:var(--red);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) 1.1s;z-index:2}
+.envelope .front{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3;border-radius:3px}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:62%;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s cubic-bezier(.5,0,.2,1) .45s;z-index:4;backface-visibility:hidden}
+.wax{position:absolute;left:50%;top:62%;width:96px;height:96px;transform:translate(-50%,-50%);border:0;background:none;padding:0;z-index:6;border-radius:50%;animation:pulse 2.4s 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.06)}}
+.wax svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 12px rgba(90,10,25,.4));transition:transform .8s cubic-bezier(.3,0,.2,1),opacity .8s}
+.wax .l{clip-path:inset(0 50% 0 0)}.wax .r{clip-path:inset(0 0 0 50%)}
+.open .wax{animation:none}
+.open .wax .l{transform:translate(-40px,30px) rotate(-25deg);opacity:0}
+.open .wax .r{transform:translate(40px,30px) rotate(25deg);opacity:0}
+.open .flap{transform:rotateX(180deg)}
+.open .cardin{transform:translateY(-62%)}
+.flipped .flap{z-index:1}
+.hint{margin:34px 0 0;font-size:13px;color:var(--soft);opacity:0;animation:up 1s 2s forwards,breathe 2.6s 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+</style>
+<div id="intro">
+  <div class="iwrap">
+    <p class="k">Thư mời riêng · Một bản duy nhất</p>
+    <h1>Thân gửi Tiểu thư của chồng</h1>
+    <div class="envelope" id="env">
+      <div class="back"></div>
+      <div class="cardin">Tiểu thư</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <button class="wax" id="wax" aria-label="Mở thư">
+        <svg class="l" viewBox="0 0 160 160"><use href="#seal"/></svg>
+        <svg class="r" viewBox="0 0 160 160"><use href="#seal"/></svg>
+      </button>
+    </div>
+    <p class="hint">Chạm vào con dấu</p>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="wg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b42a3e"/><stop offset=".7" stop-color="#8a1226"/><stop offset="1" stop-color="#5e0816"/></radialGradient>
+  <g id="seal">
+    <path d="M80 6c12 0 18 9 29 12s22 2 29 12-1 20 3 31 13 17 13 29-10 17-13 28 4 22-4 31-21 5-31 10-16 14-28 14-17-10-28-13-22-1-30-10 0-21-4-31S6 102 6 90s11-18 13-29-5-21 3-31 20-6 30-11S68 6 80 6z" fill="url(#wg)"/>
+    <circle cx="80" cy="82" r="50" fill="none" stroke="#e6a1a9" stroke-opacity=".45"/>
+    <g fill="none" stroke="#f6d2d6" stroke-width="2.4" stroke-linecap="round"><path d="M82 46c-2 14-10 26-20 36M82 46c6 12 12 24 22 32"/><path d="M82 46c8-6 18-7 26-3-7 5-17 6-26 3z"/></g>
+    <circle cx="60" cy="96" r="14" fill="#f6d2d6" fill-opacity=".9"/><circle cx="106" cy="92" r="14" fill="#f6d2d6" fill-opacity=".9"/>
+  </g>
+  <g id="cherry" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+    <path d="M52 8c-2 16-12 30-24 40M52 8c7 14 14 27 26 36"/><path d="M52 8c10-7 22-8 31-3-9 6-21 7-31 3z"/>
+    <circle cx="26" cy="60" r="14"/><circle cx="80" cy="56" r="14"/>
+  </g>
+</defs></svg>
+
+<main>
+<style>
+.letter{min-height:100svh;display:grid;place-items:center;padding:80px max(6vw,20px)}
+.letter .in{max-width:640px;text-align:center}
+.mono{width:110px;height:80px;color:var(--red);margin:0 auto 26px;display:block}
+.mono *{stroke-dasharray:1;stroke-dashoffset:1}
+.mono.on *{animation:draw 2.4s cubic-bezier(.6,0,.2,1) forwards}
+.mono.on circle{animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.salute{font:italic 400 clamp(22px,4vw,30px)/1.3 "Cormorant Garamond",serif;color:var(--soft);margin:0;clip-path:inset(0 100% 0 0);transition:clip-path 2s cubic-bezier(.6,0,.2,1) .6s}
+.salute.on{clip-path:inset(0 0 0 0)}
+.letter h2{font:500 clamp(34px,7vw,54px)/1.08 "Cormorant Garamond",serif;margin:14px 0 26px;text-wrap:balance}
+.letter h2 span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .9s,transform .9s,filter .9s}
+.letter h2.on span{opacity:1;transform:none;filter:none}
+.body{font-size:17px;color:var(--soft);max-width:30em;margin:0 auto}
+.rule{width:0;height:1px;background:var(--red);margin:44px auto;transition:width 1.4s ease}
+.rule.on{width:60px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.num b{display:block;font:500 clamp(46px,11vw,78px)/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:lining-nums tabular-nums}
+.num span{display:block;margin-top:10px;font-size:13px;color:var(--soft);line-height:1.45}
+.fade{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
+.fade.on{opacity:1;transform:none}
+</style>
+<section class="letter">
+  <div class="in">
+    <svg class="mono rv" viewBox="0 0 110 80" aria-hidden="true"><use href="#cherry"/></svg>
+    <p class="salute rv">Kính gửi Tiểu thư,</p>
+    <h2 class="rv split">Năm nay, Tiểu thư chọn nơi chúng ta dùng bữa.</h2>
+    <p class="body fade rv">Chồng đã chọn sẵn vài địa điểm. Vợ chỉ cần chọn một nơi mình thích. Phần còn lại cứ để chồng lo.</p>
+    <div class="rule rv"></div>
+    <div class="nums fade rv" id="nums">
+      <div class="num"><b data-n="365">0</b><span>ngày kể từ hôm chồng cầu hôn</span></div>
+      <div class="num"><b data-n="209">0</b><span>ngày làm vợ của chồng</span></div>
+      <div class="num"><b data-n="1">0</b><span>sinh nhật đầu tiên làm vợ</span></div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.guide{padding:30px 0 100px}
+.ghead{text-align:center;padding:0 20px 30px}
+.ghead p{margin:0;font-size:13px;color:var(--soft)}
+.ghead h3{font:500 clamp(32px,6vw,44px)/1.05 "Cormorant Garamond",serif;margin:8px 0 0}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px calc(50% - min(200px,42vw)) 28px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(400px,84vw);scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;overflow:hidden;transform:scale(var(--s,1));opacity:var(--o,1);will-change:transform;box-shadow:0 30px 50px -40px rgba(70,20,25,.5)}
+.plate{aspect-ratio:5/4;background:var(--blush);position:relative;overflow:hidden}
+.plate svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 6s ease}
+.card.act .plate svg{transform:scale(1.06)}
+.plate .ln>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1)}
+.plate .fl{opacity:0;transition:opacity 1.6s .9s}
+.card.act .plate .ln>*{stroke-dashoffset:0}
+.card.act .plate .fl{opacity:1}
+.plate .no{position:absolute;left:18px;top:14px;font:italic 500 22px "Cormorant Garamond",serif;color:var(--red);z-index:1}
+.cbody{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.cbody>*{transition:opacity .8s,transform .8s}
+.card:not(.act) .cbody>*{opacity:.5}
+.kind{font-size:13px;color:var(--soft)}
+.card h4{font:500 34px/1.05 "Cormorant Garamond",serif;margin:6px 0 4px}
+.addr{font-size:13px;color:var(--soft);margin:0}
+.why{font:italic 400 19px/1.45 "Cormorant Garamond",serif;margin:18px 0;padding-top:16px;border-top:1px solid var(--line)}
+.why small{display:block;font:400 12px "Be Vietnam Pro",sans-serif;color:var(--red);margin-bottom:4px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:0 0 22px}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+.pick{margin-top:auto;min-height:48px;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:2px;position:relative;overflow:hidden;transition:color .4s}
+.pick::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.2,1);z-index:-1}
+.pick{z-index:0}.pick:hover{color:var(--paper)}.pick:hover::before{transform:scaleX(1)}
+.card.alt{background:transparent;border-style:dashed;box-shadow:none}
+.card.alt .cbody{justify-content:center;text-align:center;padding:40px 28px}
+.card.alt h4{font-size:30px}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px;transition:border-color .3s}
+.nav button:hover{border-color:var(--red)}
+.dots{display:flex;gap:8px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .4s,background .4s}
+.dots i.on{width:22px;background:var(--red)}
+</style>
+<section class="guide">
+  <div class="ghead fade rv"><p>Tối Chủ nhật · 6 tháng 12</p><h3>Mời tiểu thư tham khảo</h3></div>
+  <div class="deck" id="deck"></div>
+  <div class="nav"><button id="prev" aria-label="Nơi trước">←</button><span class="dots" id="dots"></span><button id="next" aria-label="Nơi tiếp theo">→</button></div>
+</section>
+</main>
+
+<style>
+#ticket{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:30;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#ticket.show{opacity:1;visibility:visible}
+.tk{width:min(420px,100%);background:var(--paper);border:1px solid var(--line);text-align:center;transform:translateY(60px) rotate(-2deg);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.2,1) .15s,opacity .6s .15s;position:relative;overflow:hidden;box-shadow:0 40px 70px -40px rgba(70,20,25,.6)}
+#ticket.show .tk{transform:none;opacity:1}
+.tk::after{content:"";position:absolute;inset:-40% auto -40% -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(12deg)}
+#ticket.show .tk::after{animation:shine 1.6s 1.1s ease}
+@keyframes shine{to{left:130%}}
+.tk .top{padding:34px 28px 26px}
+.tk .top p{margin:0;font-size:13px;color:var(--soft)}
+.tk .top h5{font:500 clamp(30px,8vw,40px)/1.05 "Cormorant Garamond",serif;margin:12px 0 6px;color:var(--red)}
+.tk .top .for{font:italic 400 20px "Cormorant Garamond",serif}
+.perf{height:0;border-top:1px dashed var(--line);position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-12px}.perf::after{right:-12px}
+.tk .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 16px}
+.tk .meta div{font-size:12px;color:var(--soft)}.tk .meta b{display:block;font:500 20px "Cormorant Garamond",serif;color:var(--ink);margin-top:2px}
+.stamp{position:absolute;right:18px;top:18px;width:78px;height:78px;border:1.5px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font:italic 500 15px/1.1 "Cormorant Garamond",serif;transform:rotate(-14deg) scale(2.4);opacity:0;transition:transform .35s cubic-bezier(.5,0,.6,1.6) 1s,opacity .2s 1s}
+.stamp::before{content:"";position:absolute;inset:4px;border:1px dashed var(--red);border-radius:50%;opacity:.6}
+#ticket.show .stamp{transform:rotate(-14deg) scale(1);opacity:.85}
+.tk .acts{display:flex;gap:10px;padding:0 22px 26px}
+.tk .acts button{flex:1;min-height:48px;border-radius:2px;border:1px solid var(--red);background:var(--red);color:#fff}
+.tk .acts button.ghost{background:transparent;color:var(--red)}
+.tk .note{font:italic 400 17px "Cormorant Garamond",serif;color:var(--soft);padding:0 28px 26px;margin:0}
+</style>
+<div id="ticket" role="dialog" aria-modal="true" aria-labelledby="tkName">
+  <div class="tk">
+    <span class="stamp">Đã giữ<br>bàn</span>
+    <div class="top"><p>Bàn dành cho</p><div class="for">Tiểu thư & Chồng</div><h5 id="tkName"></h5><p id="tkAddr"></p></div>
+    <div class="perf"></div>
+    <div class="meta"><div>Ngày<b>06 · 12</b></div><div>Giờ<b>19:00</b></div><div>Khách<b>2</b></div></div>
+    <p class="note">Phần còn lại, chồng lo.</p>
+    <div class="acts"><button class="ghost" id="back">Chọn lại</button><button id="send">Báo cho chồng</button></div>
+  </div>
+</div>
+
+
+<style>
+.music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--red);display:grid;place-items:center;z-index:35;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;box-shadow:0 12px 24px -16px rgba(70,20,25,.5)}
+.music.show{opacity:1;visibility:visible}
+.music svg{width:20px;height:20px}
+.music .off{display:none}
+.music.muted .on{display:none}.music.muted .off{display:block}
+.music.playing:not(.muted)::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--red);opacity:.4;animation:ring 2.4s ease-out infinite}
+@keyframes ring{to{transform:scale(1.35);opacity:0}}
+</style>
+<audio id="bgm" src="music/binh-yen.mp3" preload="auto"></audio>
+<button class="music" id="music" aria-label="Tắt nhạc">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
+<script>
+{
+const R='var(--red)';
+const art={
+villa:`<g class="fl" fill="${R}" fill-opacity=".14"><circle cx="70" cy="200" r="46"/><circle cx="330" cy="190" r="52"/><circle cx="100" cy="226" r="30"/></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4" stroke-linecap="round"><path d="M120 250V130l80-46 80 46v120"/><path d="M60 250h280"/><path d="M150 250v-50a14 14 0 0 1 28 0v50"/><path d="M222 250v-50a14 14 0 0 1 28 0v50"/><path d="M186 186v-26a14 14 0 0 1 28 0v26z"/><path d="M200 84v-18"/><path d="M70 250v-40M330 250v-50"/></g>`,
+lake:`<g class="fl"><circle cx="290" cy="80" r="22" fill="${R}" fill-opacity=".18"/></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4" stroke-linecap="round"><path d="M40 200h320"/><path d="M175 200v-38h50v38"/><path d="M184 162v-22h32v22"/><path d="M192 140v-16h16v16M200 124v-10"/><path d="M188 200v-14a6 6 0 0 1 12 0v14"/><path d="M206 200v-14a6 6 0 0 1 12 0v14"/><path d="M80 222h70M230 222h90"/><path d="M120 240h60M210 240h50"/><path d="M160 256h80"/></g>`,
+wine:`<g class="fl"><path d="M162 112h46c-2 30-9 46-23 50-14-4-21-20-23-50z" fill="${R}" fill-opacity=".55"/><rect x="250" y="160" width="40" height="40" fill="${R}" fill-opacity=".16"/><g fill="${R}" fill-opacity=".5"><circle cx="110" cy="210" r="5"/><circle cx="120" cy="222" r="5"/><circle cx="100" cy="222" r="5"/></g></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4" stroke-linecap="round"><path d="M160 92h50c0 46-8 70-25 74-17-4-25-28-25-74z"/><path d="M185 166v64M160 230h50"/><path d="M250 230V138c0-16 10-22 10-38V70h20v30c0 16 10 22 10 38v92z"/><path d="M60 250h280"/></g>`,
+sky:`<g class="fl" fill="${R}" fill-opacity=".14"><rect x="60" y="150" width="34" height="100"/><rect x="104" y="120" width="40" height="130"/><rect x="250" y="140" width="36" height="110"/><rect x="296" y="170" width="44" height="80"/></g><g class="fl" fill="${R}" fill-opacity=".6"><rect x="172" y="120" width="8" height="8"/><rect x="190" y="138" width="8" height="8"/><rect x="208" y="120" width="8" height="8"/><rect x="172" y="172" width="8" height="8"/><rect x="208" y="190" width="8" height="8"/><text x="195" y="94" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="16">26</text></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4"><circle cx="300" cy="74" r="18"/><rect x="160" y="70" width="70" height="180"/><path d="M160 104h70"/><path d="M50 250h300"/></g>`
+};
+const V=[
+{n:'La Badiane',k:'Ẩm thực Pháp · Biệt thự sân vườn',a:'10 Nam Ngư, Hoàn Kiếm',art:'villa',
+ w:'Một căn biệt thự Pháp, lối vào rợp cây. Như một bữa tối ở Paris mà không cần bay, và kết thúc bằng món tráng miệng kiểu Pháp, đúng gu bánh ngọt của vợ.',
+ f:[['Không khí','Yên tĩnh, ánh nến'],['Dress code','Váy dài, thanh lịch']]},
+{n:'Red Bean Central',k:'Việt – Pháp · Tầng 7, nhìn hồ Gươm',a:'01 Cầu Gỗ, Hoàn Kiếm',art:'lake',
+ w:'Ngồi bên khung cửa lớn, nhìn hồ Gươm lên đèn. Ăn xong, hai đứa xuống dạo một vòng hồ trong gió đầu đông.',
+ f:[['Không khí','View hồ về đêm'],['Dress code','Smart casual']]},
+{n:'Il Vino',k:'Ẩm thực Âu · Hầm rượu vang',a:'Phố Duy Tân, Cầu Giấy',art:'wine',
+ w:'Một ly vang đỏ, màu vợ thích, trong căn hầm ấm áp giữa mùa lạnh. Dành cho tối mà vợ muốn riêng tư, chậm rãi.',
+ f:[['Không khí','Ấm, trầm, riêng tư'],['Dress code','Tông đỏ rượu']]},
+{n:'Trill Rooftop',k:'Bistro · Tầng 26, Hei Tower',a:'1 Ngụy Như Kon Tum, Thanh Xuân',art:'sky',
+ w:'Ngắm Hà Nội từ tầng 26, thành phố trải dài dưới chân. Dành cho tối mà vợ muốn thấy cả thành phố.',
+ f:[['Không khí','Trên cao, lộng gió'],['Dress code','Thêm áo khoác']]}
+];
+const deck=document.getElementById('deck');
+deck.innerHTML=V.map((v,i)=>`<article class="card"><div class="plate"><span class="no">No. ${i+1}</span><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[v.art]}</svg></div><div class="cbody"><span class="kind">${v.k}</span><h4>${v.n}</h4><p class="addr">${v.a}</p><p class="why"><small>Vì sao chồng chọn</small>${v.w}</p><dl class="facts">${v.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><button class="pick" data-i="${i}">Chọn nơi này</button></div></article>`).join('')+
+`<article class="card alt"><div class="cbody"><span class="kind">Phương án dự phòng</span><h4>Gà rán, tại nhà, với chồng.</h4><p class="why" style="border:0">Không cần mếch cúp, không cần đặt bàn. Chỉ cần một hộp gà rán, một cốc trà sữa, và chồng.</p><button class="pick" data-i="4">Chọn nơi này</button></div></article>`;
+document.querySelectorAll('.ln>*,.mono *').forEach(el=>el.setAttribute('pathLength','1'));
+const cards=[...deck.children];
+const all=[...V,{n:'Gà rán tại nhà',a:'Phòng khách nhà mình'}];
+const dots=document.getElementById('dots');
+dots.innerHTML=cards.map(()=>'<i></i>').join('');
+const di=[...dots.children];
+let cur=-1;
+const setAct=i=>{if(i===cur)return;cur=i;cards.forEach((c,j)=>c.classList.toggle('act',j===i));di.forEach((d,j)=>d.classList.toggle('on',j===i))};
+let raf=0;
+const onScroll=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+  const r=deck.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
+  cards.forEach((c,j)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx),t=Math.min(d/b.width,1);
+    c.style.setProperty('--s',(1-t*.08).toFixed(3));c.style.setProperty('--o',(1-t*.45).toFixed(3));if(d<bd){bd=d;best=j}});
+  setAct(best)})};
+deck.addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+
+const tk=document.getElementById('ticket');
+let chosen=null;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tk.classList.remove('show');else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+deck.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;chosen=all[+b.dataset.i];
+  document.getElementById('tkName').textContent=chosen.n;document.getElementById('tkAddr').textContent=chosen.a;
+  document.getElementById('send').textContent='Báo cho chồng';tk.classList.remove('show');void tk.offsetWidth;tk.classList.add('show')});
+document.getElementById('back').onclick=()=>tk.classList.remove('show');
+document.getElementById('send').onclick=async e=>{const t=`Tiểu thư đã chọn: ${chosen.n} — tối 6/12, 19:00.`;
+  try{await navigator.clipboard.writeText(t);e.target.textContent='Đã chép, gửi Zalo cho chồng nhé'}catch(_){e.target.textContent='Chụp màn hình gửi chồng nhé'}};
+
+const h2=document.querySelector('.split');
+h2.innerHTML=h2.textContent.split(' ').map((w,i)=>`<span style="transition-delay:${(1.2+i*.09).toFixed(2)}s">${w}</span>`).join(' ');
+const count=el=>{const n=+el.dataset.n,t0=performance.now(),dur=n>9?2200:600;
+  const step=t=>{const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('on');
+  if(el.id==='nums')setTimeout(()=>el.querySelectorAll('b').forEach(count),300);rv.unobserve(el)}),{threshold:.25});
+
+
+const START=47, VOL=.8;
+const bgm=document.getElementById('bgm'),mb=document.getElementById('music');
+let wantMusic=false;
+const seek=()=>{try{bgm.currentTime=START}catch(_){}};
+bgm.addEventListener('ended',()=>{try{bgm.currentTime=0}catch(_){}bgm.play().catch(()=>{})});
+bgm.addEventListener('playing',()=>mb.classList.add('playing'));
+bgm.addEventListener('pause',()=>mb.classList.remove('playing'));
+const fadeIn=()=>{bgm.volume=0;const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/3500,1);bgm.volume=VOL*p;if(p<1&&!bgm.paused)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const startMusic=()=>{wantMusic=true;
+  if(bgm.readyState>=1)seek();else bgm.addEventListener('loadedmetadata',seek,{once:true});
+  try{bgm.volume=0}catch(_){}
+  bgm.play().then(fadeIn).catch(()=>{wantMusic=false;mb.classList.add('muted');mb.setAttribute('aria-label','Bật nhạc')});
+  setTimeout(()=>mb.classList.add('show'),2700)};
+mb.onclick=()=>{if(bgm.paused){wantMusic=true;if(bgm.currentTime===0&&!bgm.played.length)seek();bgm.volume=VOL;bgm.play().catch(()=>{});mb.classList.remove('muted');mb.setAttribute('aria-label','Tắt nhạc')}
+  else{wantMusic=false;bgm.pause();mb.classList.add('muted');mb.setAttribute('aria-label','Bật nhạc')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(wantMusic)bgm.play().catch(()=>{})});
+
+const env=document.getElementById('env'),intro=document.getElementById('intro');
+document.getElementById('wax').onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');startMusic();
+  setTimeout(()=>env.classList.add('flipped'),900);
+  setTimeout(()=>{intro.classList.add('gone');document.querySelectorAll('.rv').forEach(el=>rv.observe(el));onScroll()},2700)};
+onScroll();
+}
+</script>
+</body>
+</html>
