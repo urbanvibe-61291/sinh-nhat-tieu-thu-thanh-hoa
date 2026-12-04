@@ -9,7 +9,7 @@
 <style>
 /* VOICE: restrained, formal, tender — a private invitation, never cute.
    IDEA: a sealed envelope that opens into a one-copy restaurant guide.
-   PICTURE: envelope + wax seal with cherry monogram; self-drawing venue plates; candle-light ambience.
+   PICTURE: envelope + wax seal with cherry monogram; venue photos; candle-light ambience.
    COLOUR: ivory paper, cherry-bordeaux accent, a breath of blush. Night: wine-black.
    TYPE: Cormorant Garamond for voice, Be Vietnam Pro for small facts. LAYOUT: one moment per screen. */
 :root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#140b0d);--paper:light-dark(#fffaf3,#211315);--ink:light-dark(#2b1719,#f3e8de);--soft:light-dark(#7c6563,#bba79f);--red:light-dark(#8e1428,#d24a5c);--blush:light-dark(#f1dcd7,#3a1f23);--line:light-dark(#e3d3c8,#3b2629);--env:light-dark(#efe3d3,#2b181b);--env2:light-dark(#e6d6c3,#241416)}
@@ -143,13 +143,10 @@ main{position:relative;z-index:1}
 .deck::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(400px,84vw);scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;overflow:hidden;transform:scale(var(--s,1));opacity:var(--o,1);will-change:transform;box-shadow:0 30px 50px -40px rgba(70,20,25,.5)}
 .plate{aspect-ratio:5/4;background:var(--blush);position:relative;overflow:hidden}
-.plate svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 6s ease}
-.card.act .plate svg{transform:scale(1.06)}
-.plate .ln>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1)}
-.plate .fl{opacity:0;transition:opacity 1.6s .9s}
-.card.act .plate .ln>*{stroke-dashoffset:0}
-.card.act .plate .fl{opacity:1}
-.plate .no{position:absolute;left:18px;top:14px;font:italic 500 22px "Cormorant Garamond",serif;color:var(--red);z-index:1}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.card.act .plate img{transform:scale(1.06)}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,10,.35),transparent 30%);pointer-events:none}
+.plate .no{position:absolute;left:18px;top:14px;font:italic 500 22px "Cormorant Garamond",serif;color:#fbf6ee;text-shadow:0 1px 8px rgba(0,0,0,.4);z-index:2}
 .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .cbody>*{transition:opacity .8s,transform .8s}
 .card:not(.act) .cbody>*{opacity:.5}
@@ -234,30 +231,35 @@ main{position:relative;z-index:1}
 
 <script>
 {
-const R='var(--red)';
-const art={
-villa:`<g class="fl" fill="${R}" fill-opacity=".14"><circle cx="70" cy="200" r="46"/><circle cx="330" cy="190" r="52"/><circle cx="100" cy="226" r="30"/></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4" stroke-linecap="round"><path d="M120 250V130l80-46 80 46v120"/><path d="M60 250h280"/><path d="M150 250v-50a14 14 0 0 1 28 0v50"/><path d="M222 250v-50a14 14 0 0 1 28 0v50"/><path d="M186 186v-26a14 14 0 0 1 28 0v26z"/><path d="M200 84v-18"/><path d="M70 250v-40M330 250v-50"/></g>`,
-lake:`<g class="fl"><circle cx="290" cy="80" r="22" fill="${R}" fill-opacity=".18"/></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4" stroke-linecap="round"><path d="M40 200h320"/><path d="M175 200v-38h50v38"/><path d="M184 162v-22h32v22"/><path d="M192 140v-16h16v16M200 124v-10"/><path d="M188 200v-14a6 6 0 0 1 12 0v14"/><path d="M206 200v-14a6 6 0 0 1 12 0v14"/><path d="M80 222h70M230 222h90"/><path d="M120 240h60M210 240h50"/><path d="M160 256h80"/></g>`,
-wine:`<g class="fl"><path d="M162 112h46c-2 30-9 46-23 50-14-4-21-20-23-50z" fill="${R}" fill-opacity=".55"/><rect x="250" y="160" width="40" height="40" fill="${R}" fill-opacity=".16"/><g fill="${R}" fill-opacity=".5"><circle cx="110" cy="210" r="5"/><circle cx="120" cy="222" r="5"/><circle cx="100" cy="222" r="5"/></g></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4" stroke-linecap="round"><path d="M160 92h50c0 46-8 70-25 74-17-4-25-28-25-74z"/><path d="M185 166v64M160 230h50"/><path d="M250 230V138c0-16 10-22 10-38V70h20v30c0 16 10 22 10 38v92z"/><path d="M60 250h280"/></g>`,
-sky:`<g class="fl" fill="${R}" fill-opacity=".14"><rect x="60" y="150" width="34" height="100"/><rect x="104" y="120" width="40" height="130"/><rect x="250" y="140" width="36" height="110"/><rect x="296" y="170" width="44" height="80"/></g><g class="fl" fill="${R}" fill-opacity=".6"><rect x="172" y="120" width="8" height="8"/><rect x="190" y="138" width="8" height="8"/><rect x="208" y="120" width="8" height="8"/><rect x="172" y="172" width="8" height="8"/><rect x="208" y="190" width="8" height="8"/><text x="195" y="94" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="16">26</text></g><g class="ln" fill="none" stroke="${R}" stroke-width="1.4"><circle cx="300" cy="74" r="18"/><rect x="160" y="70" width="70" height="180"/><path d="M160 104h70"/><path d="M50 250h300"/></g>`
-};
 const V=[
-{n:'La Badiane',k:'Ẩm thực Pháp · Biệt thự sân vườn',a:'10 Nam Ngư, Hoàn Kiếm',art:'villa',
- w:'Một căn biệt thự Pháp, lối vào rợp cây. Như một bữa tối ở Paris mà không cần bay, và kết thúc bằng món tráng miệng kiểu Pháp, đúng gu bánh ngọt của vợ.',
- f:[['Không khí','Yên tĩnh, ánh nến'],['Dress code','Váy dài, thanh lịch']]},
-{n:'Red Bean Central',k:'Việt – Pháp · Tầng 7, nhìn hồ Gươm',a:'01 Cầu Gỗ, Hoàn Kiếm',art:'lake',
- w:'Ngồi bên khung cửa lớn, nhìn hồ Gươm lên đèn. Ăn xong, hai đứa xuống dạo một vòng hồ trong gió đầu đông.',
- f:[['Không khí','View hồ về đêm'],['Dress code','Smart casual']]},
-{n:'Il Vino',k:'Ẩm thực Âu · Hầm rượu vang',a:'Phố Duy Tân, Cầu Giấy',art:'wine',
- w:'Một ly vang đỏ, màu vợ thích, trong căn hầm ấm áp giữa mùa lạnh. Dành cho tối mà vợ muốn riêng tư, chậm rãi.',
- f:[['Không khí','Ấm, trầm, riêng tư'],['Dress code','Tông đỏ rượu']]},
-{n:'Trill Rooftop',k:'Bistro · Tầng 26, Hei Tower',a:'1 Ngụy Như Kon Tum, Thanh Xuân',art:'sky',
- w:'Ngắm Hà Nội từ tầng 26, thành phố trải dài dưới chân. Dành cho tối mà vợ muốn thấy cả thành phố.',
- f:[['Không khí','Trên cao, lộng gió'],['Dress code','Thêm áo khoác']]}
+{n:'Mun Dining',k:'Fine dining · Tầng 10, Le Chanvre',a:'84–86 Hàng Gải, Hoàn Kiếm',img:'mun',
+ w:'Phòng ăn trên cao giữa phố cổ, đèn chùm, khăn trải bàn trắng, tranh treo kín tường. Sang mà vẫn ấm, đúng một tối để vợ diện thật đẹp.',
+ f:[['Không khí','Cổ điển, sang trọng'],['Dress code','Váy dài, thanh lịch']]},
+{n:'Siam Siam',k:'Ẩm thực Thái · Trúc Bạch',a:'42H Yên Phụ, Ba Đình',img:'siam',
+ w:'Căn phòng xanh như trong truyện cổ, cửa sổ tròn nhìn ra phố đêm. Vị chua cay ngọt của Thái, kết bằng xôi xoài, món xoài vợ thích.',
+ f:[['Không khí','Lạ, ấm, nhiều màu'],['Dress code','Tông trắng hoặc đỏ']]},
+{n:'LIT Restobar',k:'Fusion · Restobar',a:'158 Lê Duẩn, Đống Đa',img:'lit',
+ w:'Ánh đèn đỏ trầm, ly vang trên bàn, nhạc vừa đủ để hai đứa nói chuyện. Dành cho tối vợ muốn một chút sôi nổi.',
+ f:[['Không khí','Trầm, có nhạc'],['Dress code','Tông đỏ rượu']]},
+{n:'Chiru Fusion Dining',k:'Nhật Bản fusion',a:'11A Trần Quốc Toản, Hoàn Kiếm',img:'chiru',
+ w:'Bàn dài, ghế đỏ, cửa kính lớn. Món Nhật được làm mới theo kiểu fusion, bày từng đĩa nhỏ để vợ nếm thử nhiều vị.',
+ f:[['Không khí','Hiện đại, tinh tế'],['Dress code','Smart casual']]},
+{n:'Zao',k:'Ẩm thực Việt · Rooted Eatery',a:'4 ngõ Huế, Hai Bà Trưng',img:'zao',
+ w:'Món Việt quen thuộc, nấu lại cho một bữa tối đặc biệt, trong căn phòng có cửa sổ kiểu Pháp và ánh đèn vàng. Gần gũi như nhà, nhưng là một tối khác thường.',
+ f:[['Không khí','Ấm cúng, yên tĩnh'],['Dress code','Nhẹ nhàng, tự nhiên']]},
+{n:'Pizza 4P’s',k:'Ý – Nhật · Báo Khánh',a:'11B Báo Khánh, Hoàn Kiếm',img:'pizza4ps',
+ w:'Lò củi đỏ lửa ngay trước mắt, pizza phô mai tự làm, ra khỏi quán là hồ Gươm. Dành cho tối vợ muốn ăn ngon mà thoải mái.',
+ f:[['Không khí','Ấm, vui, gần hồ'],['Dress code','Thoải mái']]},
+{n:'Ajigen Yakitori',k:'Yakitori · Quầy nướng than',a:'42A Trần Phú, Ba Đình',img:'ajigen',
+ w:'Ngồi cạnh quầy, xem từng xiên gà được nướng trên than. Gà, nhưng là phiên bản sang của món gà vợ mê.',
+ f:[['Không khí','Quầy bar, gần bếp'],['Dress code','Smart casual']]},
+{n:'Umami Dining',k:'Ẩm thực Nhật · Phố Hà Hồi',a:'28A Hà Hồi, Hoàn Kiếm',img:'umami',
+ w:'Căn nhà trắng nhỏ, đèn dây lấp lánh trước cửa, góc phố yên tĩnh. Ăn xong có thể đi bộ một vòng phố cổ.',
+ f:[['Không khí','Yên tĩnh, nhẹ nhàng'],['Dress code','Váy trắng']]}
 ];
 const deck=document.getElementById('deck');
-deck.innerHTML=V.map((v,i)=>`<article class="card"><div class="plate"><span class="no">No. ${i+1}</span><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[v.art]}</svg></div><div class="cbody"><span class="kind">${v.k}</span><h4>${v.n}</h4><p class="addr">${v.a}</p><p class="why"><small>Vì sao chồng chọn</small>${v.w}</p><dl class="facts">${v.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><button class="pick" data-i="${i}">Chọn nơi này</button></div></article>`).join('')+
-`<article class="card alt"><div class="cbody"><span class="kind">Phương án dự phòng</span><h4>Gà rán, tại nhà, với chồng.</h4><p class="why" style="border:0">Không cần mếch cúp, không cần đặt bàn. Chỉ cần một hộp gà rán, một cốc trà sữa, và chồng.</p><button class="pick" data-i="4">Chọn nơi này</button></div></article>`;
+deck.innerHTML=V.map((v,i)=>`<article class="card"><div class="plate"><span class="no">No. ${i+1}</span><img src="restaurants/${v.img}.jpg" alt="Không gian ${v.n}" loading="${i<2?'eager':'lazy'}" decoding="async"></div><div class="cbody"><span class="kind">${v.k}</span><h4>${v.n}</h4><p class="addr">${v.a}</p><p class="why"><small>Vì sao chồng chọn</small>${v.w}</p><dl class="facts">${v.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><button class="pick" data-i="${i}">Chọn nơi này</button></div></article>`).join('')+
+`<article class="card alt"><div class="cbody"><span class="kind">Phương án dự phòng</span><h4>Gà rán, tại nhà, với chồng.</h4><p class="why" style="border:0">Không cần mếch cúp, không cần đặt bàn. Chỉ cần một hộp gà rán, một cốc trà sữa, và chồng.</p><button class="pick" data-i="${V.length}">Chọn nơi này</button></div></article>`;
 document.querySelectorAll('.ln>*,.mono *').forEach(el=>el.setAttribute('pathLength','1'));
 const cards=[...deck.children];
 const all=[...V,{n:'Gà rán tại nhà',a:'Phòng khách nhà mình'}];
